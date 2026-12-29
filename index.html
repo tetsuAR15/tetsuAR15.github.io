@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-theme="dark">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -47,9 +47,6 @@
     --selection:rgba(56,139,253,.35);
     color-scheme:dark;
   }
-  :root[data-accent="green"]{--accent:#1a7f37}
-  :root[data-accent="orange"]{--accent:#bc4c00}
-  :root[data-accent="purple"]{--accent:#8250df}
 
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -81,6 +78,23 @@
     font-weight:500;line-height:17px;color:var(--muted);
   }
   .nav-btn[aria-current="page"] .count{color:var(--ink)}
+  /* current-mode indicator / manual toggle (sun = light, crescent = dark) */
+  .mode-btn{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:36px;height:36px;padding:0;background:none;cursor:pointer;
+    border:1px solid var(--line);border-radius:999px;color:var(--ink);
+  }
+  .mode-btn:hover{background:var(--inset)}
+  .mode-btn svg{width:19px;height:19px;display:block}
+  .mode-btn .icon-moon{display:none}
+  @media (prefers-color-scheme:dark){
+    .mode-btn .icon-sun{display:none}
+    .mode-btn .icon-moon{display:block}
+  }
+  :root[data-theme="light"] .mode-btn .icon-sun{display:block}
+  :root[data-theme="light"] .mode-btn .icon-moon{display:none}
+  :root[data-theme="dark"] .mode-btn .icon-sun{display:none}
+  :root[data-theme="dark"] .mode-btn .icon-moon{display:block}
 
   /* ===== layout ===== */
   .profile-banner{
@@ -216,51 +230,6 @@
   .handle{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted);flex:none}
   .ext{color:var(--muted);flex:none}
 
-  /* appearance */
-  .theme-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:560px}
-  .theme-opt{background:none;border:0;cursor:pointer;padding:0;text-align:center;color:var(--ink)}
-  .theme-opt .preview{
-    height:92px;border-radius:6px;border:2px solid var(--line);overflow:hidden;
-    display:grid;grid-template-columns:34% 1fr;
-  }
-  .theme-opt[aria-pressed="true"] .preview{border-color:var(--accent)}
-  .preview .pv-side{padding:8px 6px;display:flex;flex-direction:column;gap:5px;align-items:center}
-  .preview .pv-side i{display:block;border-radius:50%}
-  .preview .pv-side i.dot{width:26px;height:26px}
-  .preview .pv-side i.bar{width:80%;height:7px;border-radius:3px}
-  .preview .pv-main{padding:10px 8px;display:flex;flex-direction:column;gap:6px}
-  .preview .pv-main i{display:block;height:14px;border-radius:4px}
-  .preview .pv-main i.short{width:55%;height:8px}
-  .pv-light{background:#fff}.pv-light .pv-side i.dot{background:#d8dee4}.pv-light .pv-side i.bar{background:#d8dee4}
-  .pv-light .pv-main i{background:#fff;border:1px solid #d8dee4}
-  .pv-dark{background:#0d1117}.pv-dark .pv-side i.dot{background:#30363d}.pv-dark .pv-side i.bar{background:#30363d}
-  .pv-dark .pv-main i{background:#0d1117;border:1px solid #30363d}
-  .pv-system{background:linear-gradient(90deg,#fff 50%,#0d1117 50%)}
-  .pv-system .pv-side i.dot,.pv-system .pv-side i.bar{background:#8b949e}
-  .pv-system .pv-main i{background:#8b949e;border:1px solid rgba(128,128,128,.4)}
-  .theme-opt .name{display:block;margin-top:9px;font-weight:600}
-  .theme-opt .check{
-    display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;
-    border:1.5px solid var(--line);color:transparent;font-size:11px;margin-top:4px;
-  }
-  .theme-opt[aria-pressed="true"] .check{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .swatches{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
-  .swatch{
-    width:32px;height:32px;border-radius:50%;border:1px solid var(--btn-border);
-    cursor:pointer;flex:none;position:relative;padding:0;
-  }
-  .swatch[aria-pressed="true"]::after{content:"";position:absolute;inset:-6px;border:2px solid var(--ink);border-radius:50%}
-  .sw-blue{background:#1f6feb}.sw-green{background:#1a7f37}.sw-orange{background:#bc4c00}.sw-purple{background:#8250df}
-  .swatch-name{color:var(--muted)}
-  .about-box{border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:560px}
-  .about-box .ab-row{display:flex;justify-content:space-between;gap:16px;padding:11px 16px}
-  .about-box .ab-row + .ab-row{border-top:1px solid var(--line-muted)}
-  .about-box .ab-row span:first-child{font-weight:600}
-  .about-box .ab-row span:last-child{color:var(--muted);text-align:right}
-  .group-label{font-size:14px;font-weight:600;margin:30px 0 12px}
-  .group-label:first-of-type{margin-top:6px}
-  .group-note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
-
   /* footer */
   .site-footer{border-top:1px solid var(--line-muted)}
   .site-footer .wrap{
@@ -296,6 +265,7 @@
       font-size:clamp(12px,3.35vw,13.5px);white-space:nowrap;
     }
     .nav-btn .count{padding:0 6px;font-size:11px;line-height:16px}
+    .mode-btn{width:44px;height:44px}
 
     /* banner -> avatar + name -> SNS -> card, stacked */
     .profile-banner{height:clamp(132px,35vw,160px);margin-top:12px}
@@ -333,17 +303,6 @@
     .issue-row .ir-sub{font-size:14.5px}
     .acct-tile{width:40px;height:40px}
 
-    .theme-picker{gap:10px}
-    .theme-opt .preview{height:76px}
-    .theme-opt .name{font-size:13.5px}
-    .swatches{gap:16px}
-    .swatch{width:40px;height:40px}
-    .group-label{margin:24px 0 12px}
-    .about-box .ab-row{
-      display:grid;grid-template-columns:76px minmax(0,1fr);
-      align-items:start;padding:12px 14px;
-    }
-    .about-box .ab-row span:last-child{overflow-wrap:anywhere}
 
     .site-footer .wrap{gap:10px 14px;padding-top:22px}
     .site-footer nav{gap:4px 18px}
@@ -352,7 +311,6 @@
   @media (max-width:640px){
     .avatar-wrap{margin-top:-42px}
     .work-search{margin-left:0;width:100%}
-    .theme-opt .preview{height:68px}
     .handle{display:none}
     .site-footer nav{width:100%;margin-left:0;justify-content:flex-start}
   }
@@ -389,7 +347,10 @@
     <button class="nav-btn" type="button" data-goto="works">作ったもの <span class="count">5</span></button>
     <button class="nav-btn" type="button" data-goto="blog">ブログ <span class="count">2</span></button>
     <button class="nav-btn" type="button" data-goto="links">リンク</button>
-    <button class="nav-btn" type="button" data-goto="appearance">外観</button>
+    <button class="mode-btn" id="modeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモードに切り替える">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -563,57 +524,6 @@
       </div>
     </section>
 
-    <!-- ===== Appearance ===== -->
-    <section class="pane" id="pane-appearance" aria-label="外観">
-      <h2 class="pane-title">外観</h2>
-      <p class="pane-lead">このページの見た目を変更できます。設定はこのタブを開いている間だけ有効です。</p>
-
-      <p class="group-label">モード</p>
-      <div class="theme-picker" role="group" aria-label="カラーモード">
-        <button class="theme-opt" type="button" data-theme-choice="light" aria-pressed="false">
-          <span class="preview pv-light" aria-hidden="true">
-            <span class="pv-side"><i class="dot"></i><i class="bar"></i><i class="bar"></i></span>
-            <span class="pv-main"><i class="short"></i><i></i><i></i></span>
-          </span>
-          <span class="name">ライト</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-opt" type="button" data-theme-choice="dark" aria-pressed="true">
-          <span class="preview pv-dark" aria-hidden="true">
-            <span class="pv-side"><i class="dot"></i><i class="bar"></i><i class="bar"></i></span>
-            <span class="pv-main"><i class="short"></i><i></i><i></i></span>
-          </span>
-          <span class="name">ダーク</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-        <button class="theme-opt" type="button" data-theme-choice="system" aria-pressed="false">
-          <span class="preview pv-system" aria-hidden="true">
-            <span class="pv-side"><i class="dot"></i><i class="bar"></i><i class="bar"></i></span>
-            <span class="pv-main"><i class="short"></i><i></i><i></i></span>
-          </span>
-          <span class="name">システム</span>
-          <span class="check" aria-hidden="true">✓</span>
-        </button>
-      </div>
-      <p class="group-note">「システム」は端末のライト／ダーク設定に追従します。</p>
-
-      <p class="group-label">アクセントカラー</p>
-      <div class="swatches" role="group" aria-label="アクセントカラー">
-        <button class="swatch sw-blue" type="button" data-accent-choice="blue" aria-pressed="true" aria-label="ブルー"></button>
-        <button class="swatch sw-green" type="button" data-accent-choice="green" aria-pressed="false" aria-label="グリーン"></button>
-        <button class="swatch sw-orange" type="button" data-accent-choice="orange" aria-pressed="false" aria-label="オレンジ"></button>
-        <button class="swatch sw-purple" type="button" data-accent-choice="purple" aria-pressed="false" aria-label="パープル"></button>
-        <span class="swatch-name" id="accentName">ブルー</span>
-      </div>
-
-      <p class="group-label">このサイトについて</p>
-      <div class="about-box">
-        <div class="ab-row"><span>名前</span><span>tetsu — Linuxとバイクと制作メモ</span></div>
-        <div class="ab-row"><span>構成</span><span>HTML ／ CSS ／ JavaScript</span></div>
-        <div class="ab-row"><span>著作権</span><span>© <span class="year">2026</span> tetsu</span></div>
-      </div>
-    </section>
-
   </main>
 </div>
 
@@ -636,8 +546,7 @@
     overview:   '概要',
     works:      '作ったもの',
     blog:       'ブログ',
-    links:      'リンク',
-    appearance: '外観'
+    links:      'リンク'
   };
   var tabs = document.querySelectorAll('.nav-btn');
   var currentId = 'overview';
@@ -711,37 +620,31 @@
   });
   search.addEventListener('input', applyFilter);
 
-  /* ===== appearance: theme + accent (session only) ===== */
-  var themeBtns = document.querySelectorAll('[data-theme-choice]');
-  themeBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      themeBtns.forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      var choice = b.getAttribute('data-theme-choice');
-      if(choice === 'system'){
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', choice);
-      }
-    });
+  /* ===== color mode: follows system, tap sun/moon to override (until reload) ===== */
+  var modeBtn = document.getElementById('modeToggle');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function effectiveDark(){
+    var manual = document.documentElement.getAttribute('data-theme');
+    if(manual) return manual === 'dark';
+    return systemDark.matches;
+  }
+  function syncModeBtn(){
+    var dark = effectiveDark();
+    modeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    var label = dark ? 'ライトモードに切り替える' : 'ダークモードに切り替える';
+    modeBtn.setAttribute('aria-label', label);
+    modeBtn.setAttribute('title', label);
+  }
+  modeBtn.addEventListener('click', function(){
+    document.documentElement.setAttribute('data-theme', effectiveDark() ? 'light' : 'dark');
+    syncModeBtn();
   });
-
-  var ACCENT_NAMES = {blue:'ブルー', green:'グリーン', orange:'オレンジ', purple:'パープル'};
-  var accentBtns = document.querySelectorAll('[data-accent-choice]');
-  var accentName = document.getElementById('accentName');
-  accentBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      accentBtns.forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      var choice = b.getAttribute('data-accent-choice');
-      if(choice === 'blue'){
-        document.documentElement.removeAttribute('data-accent');
-      } else {
-        document.documentElement.setAttribute('data-accent', choice);
-      }
-      accentName.textContent = ACCENT_NAMES[choice];
-    });
-  });
+  if(systemDark.addEventListener){
+    systemDark.addEventListener('change', syncModeBtn);
+  } else if(systemDark.addListener){
+    systemDark.addListener(syncModeBtn);
+  }
+  syncModeBtn();
 
   var year = new Date().getFullYear();
   document.querySelectorAll('.year').forEach(function(el){ el.textContent = year; });
