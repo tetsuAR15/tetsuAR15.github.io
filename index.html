@@ -278,24 +278,96 @@
     .layout{grid-template-columns:260px minmax(0,1fr)}
   }
   @media (max-width:860px){
-    .wrap{padding:0 16px}
-    .layout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px}
+    body{font-size:15px;-webkit-text-size-adjust:100%}
+    a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    img{max-width:100%}
+    .wrap{
+      padding:0 16px;
+      padding-left:max(16px,env(safe-area-inset-left,0px));
+      padding-right:max(16px,env(safe-area-inset-right,0px));
+    }
+
+    /* one-line pill nav: proportional widths, never wraps */
+    .site-nav{padding-top:12px}
+    .site-nav .wrap{flex-wrap:nowrap;gap:4px;justify-content:stretch}
+    .nav-btn{
+      flex:1 1 auto;min-width:0;min-height:44px;justify-content:center;gap:4px;
+      padding:0 clamp(5px,1.8vw,9px);
+      font-size:clamp(12px,3.35vw,13.5px);white-space:nowrap;
+    }
+    .nav-btn .count{padding:0 6px;font-size:11px;line-height:16px}
+
+    /* banner -> avatar + name -> SNS -> card, stacked */
+    .profile-banner{height:clamp(132px,35vw,160px);margin-top:12px}
+    .profile-banner figcaption{right:10px;bottom:10px;font-size:11px;padding:3px 10px}
+    .layout{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:18px;padding-bottom:44px}
     .profile{position:static}
-    .profile-banner{height:138px;margin-top:14px}
-    .profile-head{display:flex;align-items:center;gap:16px}
-    .avatar-wrap{width:96px;flex:none;margin-top:-48px}
+    .profile-head{display:flex;align-items:center;gap:14px}
+    .profile-head>div:last-child{min-width:0}
+    .avatar-wrap{width:clamp(84px,24vw,96px);flex:none;margin-top:-48px}
     .profile h1{margin-top:0;font-size:23px}
     .username{font-size:17px}
-    .readme-body{padding:22px 20px 24px}
-    .readme-body h2{font-size:21px}
-    .site-nav .wrap{justify-content:flex-start}
-    .nav-btn{padding:6px 11px;font-size:13px}
+    .org-row{gap:8px;margin-top:14px}
+    .org-tile{width:44px;height:44px;font-size:12px}
+
+    .readme-head{padding:10px 14px}
+    .readme-body{padding:20px 18px 22px}
+    .readme-body h2{font-size:clamp(20px,5.6vw,22px);line-height:1.5;margin-bottom:14px}
+    .readme-body p{font-size:15px;line-height:1.8;margin-bottom:14px}
+    .readme-actions{gap:8px;margin-top:20px}
+    .btn{flex:1 1 auto;min-height:44px;padding:0 14px;font-size:14px}
+
+    .pane-title{font-size:21px}
+    .pane-lead{font-size:14.5px;line-height:1.7;margin-bottom:18px}
+
+    .filter-row{gap:6px}
+    .filter-btn{min-height:44px;padding:0 12px;font-size:13px}
+    .work-search{height:44px;font-size:16px;padding:0 16px}
+    .repo-row{padding:18px 2px}
+    .repo-row .rr-name{font-size:18px}
+    .repo-row .rr-desc{line-height:1.65}
+    .list-note{line-height:1.7}
+
+    .issue-row{gap:12px;padding:15px 14px}
+    .issue-row .ir-title{font-size:15.5px;line-height:1.45}
+    .issue-row .ir-sub{font-size:14.5px}
+    .acct-tile{width:40px;height:40px}
+
+    .theme-picker{gap:10px}
+    .theme-opt .preview{height:76px}
+    .theme-opt .name{font-size:13.5px}
+    .swatches{gap:16px}
+    .swatch{width:40px;height:40px}
+    .group-label{margin:24px 0 12px}
+    .about-box .ab-row{
+      display:grid;grid-template-columns:76px minmax(0,1fr);
+      align-items:start;padding:12px 14px;
+    }
+    .about-box .ab-row span:last-child{overflow-wrap:anywhere}
+
+    .site-footer .wrap{gap:10px 14px;padding-top:22px}
+    .site-footer nav{gap:4px 18px}
+    .site-footer nav a{display:inline-flex;align-items:center;min-height:40px}
   }
   @media (max-width:640px){
+    .avatar-wrap{margin-top:-42px}
     .work-search{margin-left:0;width:100%}
-    .theme-picker{gap:10px}
-    .theme-opt .preview{height:72px}
+    .theme-opt .preview{height:68px}
     .handle{display:none}
+    .site-footer nav{width:100%;margin-left:0;justify-content:flex-start}
+  }
+  @media (max-width:340px){
+    .wrap{
+      padding-left:max(12px,env(safe-area-inset-left,0px));
+      padding-right:max(12px,env(safe-area-inset-right,0px));
+    }
+    .site-nav .wrap{gap:3px}
+    .nav-btn{gap:3px;padding:0 4px;font-size:11.5px}
+    .nav-btn .count{padding:0 5px;font-size:10.5px}
+    .readme-body{padding:18px 16px 20px}
+  }
+  @media (max-width:300px){
+    .nav-btn .count{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
