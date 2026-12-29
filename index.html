@@ -116,12 +116,24 @@
   .org-tile:hover{text-decoration:none;filter:brightness(1.15)}
   .org-gh{background:#24292f}.org-qi{background:#55c500}.org-x{background:#000000}.org-ig{background:#c13584}
 
-  /* overview: icon + name + SNS only, centered under the banner */
-  .layout.is-overview{grid-template-columns:minmax(0,1fr);justify-items:center}
-  .layout.is-overview .main-col{display:none}
-  .layout.is-overview .profile{width:min(320px,100%);text-align:center}
-  .layout.is-overview .avatar-wrap{margin-left:auto;margin-right:auto}
-  .layout.is-overview .org-row{justify-content:center}
+  .bio{margin:16px 0 0;line-height:1.7}
+
+  /* overview: self-introduction card */
+  .readme-card{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .readme-head{
+    display:flex;align-items:center;gap:8px;background:var(--inset);
+    border-bottom:1px solid var(--line);padding:9px 16px;color:var(--muted);font-size:13px;
+  }
+  .readme-body{padding:28px 32px 30px}
+  .readme-body h2{font-size:26px;line-height:1.45;font-weight:700;margin:0 0 18px}
+  .readme-body h2 .hl{color:var(--grass3)}
+  .readme-body p{margin:0 0 16px;line-height:1.85;font-size:15px}
+  .readme-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .btn{
+    background:var(--btn-bg);border:1px solid var(--btn-border);border-radius:6px;
+    padding:6px 16px;min-height:34px;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--ink);
+  }
+  .btn:hover{background:var(--btn-hover)}
 
   /* ===== main column / panes ===== */
   .main-col{min-width:0}
@@ -274,8 +286,8 @@
     .avatar-wrap{width:96px;flex:none;margin-top:-48px}
     .profile h1{margin-top:0;font-size:23px}
     .username{font-size:17px}
-    .layout.is-overview .profile-head{flex-direction:column;text-align:center}
-    .layout.is-overview .avatar-wrap{width:132px;margin-top:-66px}
+    .readme-body{padding:22px 20px 24px}
+    .readme-body h2{font-size:21px}
     .site-nav .wrap{justify-content:flex-start}
     .nav-btn{padding:6px 11px;font-size:13px}
   }
@@ -316,7 +328,7 @@
   </figure>
 </div>
 
-<div class="wrap layout is-overview" id="layout">
+<div class="wrap layout" id="layout">
 
   <!-- ===== profile column ===== -->
   <aside class="profile" aria-label="プロフィール">
@@ -330,6 +342,8 @@
       </div>
     </div>
 
+    <p class="bio">広く浅くIT系を勉強中。好きなものはLinuxとバイク（特に小排気量単気筒）。いまはWeb系言語とインフラ系、物理ハードウェアや機械にも触れています。</p>
+
     <div class="org-row" aria-label="SNSリンク">
       <a class="org-tile org-gh" href="https://github.com/tetsuAR15" target="_blank" rel="noopener" title="GitHub @tetsuAR15" aria-label="GitHub @tetsuAR15">GH</a>
       <a class="org-tile org-qi" href="https://qiita.com/tetsuAR15" target="_blank" rel="noopener" title="Qiita @tetsuAR15" aria-label="Qiita @tetsuAR15">Qi</a>
@@ -341,8 +355,25 @@
   <!-- ===== main column ===== -->
   <main class="main-col">
 
-    <!-- ===== 概要: アイコン・名前・SNSのみ（左カラム） ===== -->
-    <section class="pane active" id="pane-overview" aria-label="概要"></section>
+    <!-- ===== 概要: 自己紹介 ===== -->
+    <section class="pane active" id="pane-overview" aria-label="概要">
+      <div class="readme-card">
+        <div class="readme-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          自己紹介
+        </div>
+        <div class="readme-body">
+          <h2>広く浅く、<span class="hl">触って覚える</span>。<br>Linuxとバイクと、作ったもの置き場。</h2>
+          <p>IT系を勉強中のtetsuのホームページです。2026年3月に私立高校の情報科を卒業しました。専門をひとつに絞るより、<b>広く浅くIT系全般を勉強している</b>最中です。</p>
+          <p>いま力を入れているのは<b>Web系言語</b>と<b>インフラ系</b>。あわせて物理ハードウェアや機械にも触れていて、画面の中と外の両方を行き来しています。小排気量単気筒のバイクにも乗っています。</p>
+          <div class="readme-actions">
+            <button class="btn" type="button" data-goto="works">作ったものを見る</button>
+            <button class="btn" type="button" data-goto="blog">ブログ（準備中）</button>
+            <button class="btn" type="button" data-goto="links">リンク集</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ===== Works ===== -->
     <section class="pane" id="pane-works" aria-label="作ったもの">
@@ -556,7 +587,6 @@
     if(id === 'about') id = 'overview'; /* 旧リンク互換 */
     if(!PANES[id]) id = 'overview';
     currentId = id;
-    document.getElementById('layout').classList.toggle('is-overview', id === 'overview');
     Object.keys(PANES).forEach(function(key){
       document.getElementById('pane-' + key).classList.toggle('active', key === id);
     });
